@@ -3,7 +3,7 @@
 <img src="docs/images/brand-wordmark.svg" alt="Bench" width="420">
 
 <!-- BADGES:BEGIN -->
-[![version](https://img.shields.io/badge/version-1.3.0-2f2d2e)](https://github.com/sarang-cmd/bench/releases)
+[![version](https://img.shields.io/badge/version-1.3.1-2f2d2e)](https://github.com/sarang-cmd/bench/releases)
 [![build](https://github.com/sarang-cmd/bench/actions/workflows/build.yml/badge.svg)](https://github.com/sarang-cmd/bench/actions/workflows/build.yml)
 [![licence](https://img.shields.io/badge/licence-MIT-2f5fd0)](https://github.com/sarang-cmd/bench/blob/main/LICENSE)
 [![tools](https://img.shields.io/endpoint?url=https%3A%2F%2Fbench-gdc.vercel.app%2Fbadge-tools.json)](docs/tools.json)
@@ -46,11 +46,11 @@ while the docs say "starter pack".
 | | |
 |---|---|
 | Tools | 22 in 3 categories |
-| Screens captured | 100 |
+| Screens captured | 102 |
 | Tour scripts | 102 |
 | Native test programs | 41 |
 | C source | 27,364 lines in 131 files |
-| Version | 1.3.0 |
+| Version | 1.3.1 |
 <!-- STATS:END -->
 
 ## Screens

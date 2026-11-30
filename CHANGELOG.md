@@ -11,6 +11,26 @@ milestones, not releases. Only `v0.0.1`, `v0.0.2` and `v1.0.0` are tags. Storage
 The add-in version lives in `version.txt`; `Bench-<version>.g3a` is named from
 it, so the file, the About screen and the tag always agree.
 
+## 1.3.1 - unreleased
+
+The pipeline, not the add-in. Three of the five CI jobs on `main` were red, and
+every one of them was the same mistake: 1.3.0 changed the Notes and Settings
+help text and added three screenshots, and the generated files that copy that
+source were never regenerated. Each job compares generated against source and
+fails on a diff, so `docs/tools.json`, `site/src/tools.generated.json`,
+`site/src/stats.generated.json` and the WebAssembly binary
+(`site/public/sim/bench.wasm`) all disagreed with the code. Regenerated; the
+screen count moves 108 -> 110 and the README/badge follow it.
+
+The automatic build had a second reason to stay red, and it was self-sustaining:
+a failing run never writes the `auto` release, "is a build due?" measures the
+age of that release, so with no release every scheduled run decided it was due
+and fired again. Twice a day, for weeks. The cron is commented out, with the
+reason and the two lines that restore it written at the top of
+`.github/workflows/auto-build.yml`; a run by hand still works when the
+toolchain cache needs keeping warm.
+
+No add-in code changed.
 ## 1.3.0 - unreleased
 
 Five things the reader asked for, none of which change the storage layout or

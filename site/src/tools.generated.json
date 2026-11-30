@@ -94,7 +94,7 @@
       "name": "Notes",
       "subtitle": "Markdown",
       "category": "Study",
-      "help": "Notes\nReads .md and .txt from Bench/notes.\n\nMarkdown headings, lists, quotes,\nbold and code are drawn in the\npalette. Long lines wrap; the wrap\nwidth is a setting.\n\nKeys: UP/DOWN scroll, EXE page down,\nALPHA search, F2 headings, EXIT.",
+      "help": "Notes\nReads .md and .txt. It looks in\nBench/notes, SAVE-F/Bench/notes,\nthen the card root, and the list\nsays which one it used.\n\nMarkdown headings, lists, quotes,\nbold and code are drawn in the\npalette; tables become aligned\nrows, and $x$ maths is shown in\ncharacters the font has (pi, x^2).\nLong lines wrap; the width is a\nsetting.\n\nKeys: UP/DOWN scroll, EXE page down,\nALPHA search, F2 headings, EXIT.",
       "rank": 3,
       "accent": "teal",
       "tag": "Markdown viewer",
@@ -817,6 +817,6 @@
   ],
   "counts": {
     "tools": 22,
-    "screens": 99
+    "screens": 102
   }
 }
