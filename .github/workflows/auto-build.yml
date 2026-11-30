@@ -1,35 +1,41 @@
 name: Automatic build
 
-# A rolling build from the tip of `main`, refreshed every few days, so the
-# newest code is always downloadable without anybody cutting a version.
+# A rolling build from the tip of `main`, so the newest code is downloadable
+# without anybody cutting a version.  OFF unless asked for: see "Why the timer
+# is gone" below.
 #
-# Why this exists, in one paragraph: the SuperH toolchain is a 1.5 GB cache
-# entry, and GitHub throws a cache away after seven days without a hit. That
-# cache took about 50 minutes to build once. A build every few days keeps it
-# warm, proves that `main` still compiles, and leaves a fresh .g3a on the
-# releases page. On a public repository those minutes do not count against a
-# quota, but the run still skips itself when there is nothing to build.
+# HOW TO TURN IT BACK ON
+#   1. uncomment the two `schedule:` lines under `on:` (this file, ~40 lines
+#      below this comment), or leave them off and run it by hand from the
+#      Actions tab with "force" ticked;
+#   2. nothing else needs changing - the `due` job already decides whether a
+#      build is worth making, so a schedule that fires daily and builds every
+#      third day is the shape it is meant to have.
 #
-# How it decides:
-#   - daily at 03:30 UTC, so "every three days" is three days, not 72h ± jitter
-#   - build when the last automatic build is at least 3 days old
-#   - the reasons are printed in the run and in its notice, so a quiet day says
-#     why it did nothing
+# Why the timer is gone (29 November 2026): it had been red for weeks and was
+# firing twice a day, not once.  The cause was not the schedule itself: the
+# generated files (docs/tools.json, site/src/*.generated.json, the WebAssembly
+# binary) had not been regenerated after 1.3.0, so three of the five jobs
+# failed before the add-in was ever reached, and a failing run never wrote the
+# `auto` release - which is what the "is a build due?" step measures.  With no
+# release there was no "last build", so every scheduled run decided it was due
+# and ran again at the next cron tick.  Two runs a day, both red.  The drift is
+# fixed in this commit; the timer stays off until the reader asks for it back,
+# because a red badge every morning is not a feature.
 #
-# It builds on the cadence even when `main` has not moved. A rebuild is about
-# two minutes on a warm cache and it keeps the 1.5 GB toolchain cache alive
-# (GitHub evicts a cache after seven days without a hit, and rebuilding it takes
-# about fifty minutes); an unchanged `main` produces the same .g3a, so the
-# release is identical rather than wrong. The release body always names the
-# commit it came from, so nobody has to guess what "automatic build" means.
+# What a build still does, when it runs: it keeps the 1.5 GB SuperH toolchain
+# cache warm (GitHub evicts a cache after seven days without a hit, and
+# rebuilding it takes about fifty minutes), proves that `main` still compiles,
+# and leaves a fresh .g3a on the releases page.  On a public repository those
+# minutes do not count against a quota.
 #
 # The release is rebuilt, not added to: build.yml deletes the `auto` release and
 # its tag, then recreates them at the commit it just built. There is always
 # exactly one automatic build, and it always matches `main`.
 
 on:
-  schedule:
-    - cron: "30 3 * * *"
+  # schedule:
+  #   - cron: "30 3 * * *"
   workflow_dispatch:
     inputs:
       force:

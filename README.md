@@ -46,7 +46,7 @@ while the docs say "starter pack".
 | | |
 |---|---|
 | Tools | 22 in 3 categories |
-| Screens captured | 100 |
+| Screens captured | 102 |
 | Tour scripts | 102 |
 | Native test programs | 41 |
 | C source | 27,364 lines in 131 files |

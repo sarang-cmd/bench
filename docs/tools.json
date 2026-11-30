@@ -24,7 +24,7 @@
     "category": "Study",
     "screen": 4,
     "needs_file": true,
-    "help": "Notes\nReads .md and .txt from Bench/notes.\n\nMarkdown headings, lists, quotes,\nbold and code are drawn in the\npalette. Long lines wrap; the wrap\nwidth is a setting.\n\nKeys: UP/DOWN scroll, EXE page down,\nALPHA search, F2 headings, EXIT."
+    "help": "Notes\nReads .md and .txt. It looks in\nBench/notes, SAVE-F/Bench/notes,\nthen the card root, and the list\nsays which one it used.\n\nMarkdown headings, lists, quotes,\nbold and code are drawn in the\npalette; tables become aligned\nrows, and $x$ maths is shown in\ncharacters the font has (pi, x^2).\nLong lines wrap; the width is a\nsetting.\n\nKeys: UP/DOWN scroll, EXE page down,\nALPHA search, F2 headings, EXIT."
   },
   {
     "id": "log",
@@ -204,7 +204,7 @@
     "category": "Tools",
     "screen": 6,
     "needs_file": false,
-    "help": "Settings\nEight rows. The first five change\nwhat a tool shows: uncertainty\nfigures, the Pacer checkpoint\nsize, the Notes wrap width, the\nunit Triangle opens in, and the\nfirst-run line.\n\nOpens on: which category the home\nscreen starts on. Show hint line:\nno hides the first-run line for\ngood. Pacer clock red at: how many\nminutes left turn the clock red,\n0 for never.\n\nEvery value is also a line in\nBench/state/settings.cfg, safe to\nedit by hand. The file is written\nonly when a value changes.\n\nKeys: UP/DOWN choose, LEFT/RIGHT\nchange, EXIT back."
+    "help": "Settings\nNine rows. The first five change\nwhat a tool shows: uncertainty\nfigures, the Pacer checkpoint\nsize, the Notes wrap width, the\nunit Triangle opens in, and the\nfirst-run line.\n\nOpens on: which category the home\nscreen starts on. Show hint line:\nno hides the first-run line for\ngood. Pacer clock red at: how many\nminutes left turn the clock red,\n0 for never. Font: Standard or\nLarge, for reading pages.\n\nF2 Card check: the four folders\nBench reads and how many files\neach holds. F3 Hardware report.\n\nEvery value is also a line in\nBench/state/settings.cfg, safe to\nedit by hand. The file is written\nonly when a value changes.\n\nKeys: UP/DOWN choose, LEFT/RIGHT\nchange, EXIT back."
   },
   {
     "id": "about",
